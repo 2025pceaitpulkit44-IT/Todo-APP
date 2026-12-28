@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block body %}
+    <div class="container">
+        <h1 style="text-align:center">Add Task</h1>
+        <form action="/" method="POST">
+            <input type="text" placeholder="Task Title"name="title">
+            <input type="text" placeholder="Description" name="desc">
+            <input type="submit">
+        </form>
+        
+    </div><br><br>
+    <div class="container display-task">
+        {%if alltodo|length==0%}
+            <h2 style="text-align:center">No Records</h2>
+        
+        {% else %}
+        <table >
+            
+            <tr>
+            <th>Sno</th>
+            <th>Title</th>
+            <th>Description</th>
+            <th>Time</th>
+            <th>Actions</th>
+            </tr>
+            {% for todo in alltodo%}
+
+            <tr>
+                
+                <td>{{loop.index}}</td>
+                <td>{{todo.title}}</td>
+                <td>{{todo.desc}}</td>
+                <td>{{todo.date}}</td>
+                <td><a href="/delete/{{todo.sno}}">Delete</button>
+                <a href="/update/{{todo.sno}}">Update</button></td>
+            </tr>
+            {%endfor%}
+            
+        </table>
+        {%endif%}
+    </div>
+    
+{% endblock body %}

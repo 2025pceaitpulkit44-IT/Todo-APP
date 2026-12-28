@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block body %}
+    <div class="container">
+        <h1 style="text-align:center">Add Task</h1>
+        <form action="/update/{{todo.sno}}" method="POST">
+            <input type="text" placeholder="Task Title" name="title" value="{{todo.title}}">
+            <input type="text" placeholder="Description" name="desc" value="{{todo.desc}}">
+            <input type="submit">
+        </form>
+
+    </div>
+
+{% endblock body %}
